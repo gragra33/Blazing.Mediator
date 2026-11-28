@@ -13,6 +13,7 @@
     <Project Path="src/samples/Blazing.Mediator.Examples/Blazing.Mediator.Examples.csproj" />
     <Project Path="src/samples/ConfigurationExample/ConfigurationExample.csproj" />
     <Project Path="src/samples/ECommerce.Api/ECommerce.Api.csproj" />
+    <Project Path="src/samples/MediatorStatistic/MediatorStatisticExample/MediatorStatisticExample.csproj" />
     <Project Path="src/samples/MiddlewareExample/MiddlewareExample.csproj" />
     <Project Path="src/samples/NotificationHandlerExample/NotificationHandlerExample.csproj" />
     <Project Path="src/samples/NotificationHybridExample/NotificationHybridExample.csproj" />
@@ -75,6 +76,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Blazing.Mediator.Tests/Blazing.Mediator.Tests.csproj" />
     <Project Path="tests/ECommerce.Api.Tests/ECommerce.Api.Tests.csproj" />
+    <Project Path="tests/MediatorStatisticExample.Tests/MediatorStatisticExample.Tests.csproj" />
     <Project Path="tests/OpenTelemetryExample.Tests/OpenTelemetryExample.Tests.csproj" />
     <Project Path="tests/Streaming.Api.Tests/Streaming.Api.Tests.csproj" />
     <Project Path="tests/UserManagement.Api.Tests/UserManagement.Api.Tests.csproj" />

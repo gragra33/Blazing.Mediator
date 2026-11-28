@@ -87,8 +87,6 @@ public partial class ApiStreamingDemo : ComponentBase
         cancellationTokenSource = new CancellationTokenSource();
         startTime = DateTime.Now;
 
-        StateHasChanged();
-
         try
         {
             var url = $"/api/streaming/stream-data?Count={count}&DelayMs={delay}";
@@ -110,12 +108,11 @@ public partial class ApiStreamingDemo : ComponentBase
         }
         catch (Exception ex)
         {
-            await JSRuntimeService.InvokeVoidAsync("console.error", "API Streaming Error", ex.Message);
+            await JSRuntimeService.TryInvokeVoidAsync("console.error", "API Streaming Error", ex.Message);
         }
         finally
         {
             isStreaming = false;
-            StateHasChanged();
         }
     }
 
@@ -129,7 +126,6 @@ public partial class ApiStreamingDemo : ComponentBase
         cancellationTokenSource = null;
 
         isStreaming = false;
-        StateHasChanged();
 
         return Task.CompletedTask;
     }

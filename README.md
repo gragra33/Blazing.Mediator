@@ -115,7 +115,7 @@ For full benchmark results including streaming and comparison against martinotha
 
 ## Quick Start
 
-**Blazing.Mediator** supports both .NET 9 and .NET 10, providing a modern, high-performance mediator implementation for current and next-generation .NET applications. The library leverages the latest language features and runtime optimisations to deliver exceptional performance and developer experience across both target frameworks.
+**Blazing.Mediator** supports .NET 9, .NET 10 and .NET 11, providing a modern, high-performance mediator implementation for current and next-generation .NET applications. The library leverages the latest language features and runtime optimisations to deliver exceptional performance and developer experience across all target frameworks.
 
 ### Installation
 
@@ -136,8 +136,8 @@ Install-Package Blazing.Mediator.SourceGenerators
 3. In the `.csproj` file
 
 ```bash
-<PackageReference Include="Blazing.Mediator" Version="3.0.*" />
-<PackageReference Include="Blazing.Mediator.SourceGenerators" Version="3.0.*"
+<PackageReference Include="Blazing.Mediator" Version="3.1.*" />
+<PackageReference Include="Blazing.Mediator.SourceGenerators" Version="3.1.*"
                       OutputItemType="Analyzer"
                       ReferenceOutputAssembly="false" />
 </PackageReference>
@@ -385,7 +385,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 ### Development Setup
 
 1. Clone the repository
-2. Install .NET 9.0 or .NET 10.0 SDK
+2. Install .NET 9.0, .NET 10.0 or .NET 11.0 SDK
 3. Run `dotnet restore`
 4. Run `dotnet test`
 
@@ -607,6 +607,14 @@ The library includes comprehensive sample projects demonstrating different appro
 All of the Example Console applications demonstrate comprehensive **MediatorStatistics** analysis and middleware analysers, with detailed performance statistics, execution tracking, and pipeline inspection capabilities. These examples showcase real-time monitoring of queries, commands, and notifications with success rates, timing metrics, and handler discovery analysis. For complete details on implementing statistics tracking and performance monitoring in your applications, see the **[Statistics Guide](https://github.com/gragra33/Blazing.Mediator/blob/master/docs/MEDIATOR_STATISTICS_GUIDE.md)**.
 
 ## History
+
+### V3.1.0 - 28 November 2026
+
+- **.NET 11 Support**: The library now multi-targets .NET 9, .NET 10 and .NET 11. Samples, tests and benchmarks also target `net11.0`.
+- **Per-Framework Dependencies**: ASP.NET Core, Entity Framework Core, `Microsoft.Extensions.*` and `System.*` packages are versioned per target framework (9.0.23, 10.0.15, 11.0.0). Swashbuckle.AspNetCore and Serilog hosting packages are also split per framework where newer majors dropped net9.0.
+- **Security Updates**: OpenTelemetry updated to 1.21.0 (resolves GHSA-g94r-2vxg-569j in `OpenTelemetry.Api` 1.15.0, a library dependency) and Microsoft.SourceLink.GitHub to 10.0.404 (resolves GHSA-23fw-v26w-5fgq).
+- **Dependency Updates**: FluentValidation, Serilog, Moq, BenchmarkDotNet, System.Linq.Async, Microsoft.CodeAnalysis.Analyzers and the test tooling (xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, coverlet). The source generator still compiles against Roslyn 5.0.0, so it keeps loading on the .NET 10 SDK.
+- **CI**: The build matrix and release workflow now test net11.0.
 
 ### V3.0.1 - 31 March 2026
 

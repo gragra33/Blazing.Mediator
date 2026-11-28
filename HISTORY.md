@@ -1,5 +1,13 @@
 ﻿# Version History
 
+### V3.1.0 - 28 November 2026
+
+- **.NET 11 Support**: The library now multi-targets .NET 9, .NET 10 and .NET 11. Samples, tests and benchmarks also target `net11.0`.
+- **Per-Framework Dependencies**: ASP.NET Core, Entity Framework Core, `Microsoft.Extensions.*` and `System.*` packages are versioned per target framework (9.0.23, 10.0.15, 11.0.0). Swashbuckle.AspNetCore and Serilog hosting packages are also split per framework where newer majors dropped net9.0.
+- **Security Updates**: OpenTelemetry updated to 1.21.0 (resolves GHSA-g94r-2vxg-569j in `OpenTelemetry.Api` 1.15.0, a library dependency) and Microsoft.SourceLink.GitHub to 10.0.404 (resolves GHSA-23fw-v26w-5fgq).
+- **Dependency Updates**: FluentValidation, Serilog, Moq, BenchmarkDotNet, System.Linq.Async, Microsoft.CodeAnalysis.Analyzers and the test tooling (xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, coverlet). The source generator still compiles against Roslyn 5.0.0, so it keeps loading on the .NET 10 SDK.
+- **CI**: The build matrix and release workflow now test net11.0.
+
 ### V3.0.1 - 31 March 2026
 
 - **Fix** Generated handler wrappers now support optional TelemetryMiddleware alongside StatisticsMiddleware. Middleware fields are soft-resolved and applied in the correct order if present, with fast-path execution preserved when neither middleware is registered. This applies to both response and void request handlers.

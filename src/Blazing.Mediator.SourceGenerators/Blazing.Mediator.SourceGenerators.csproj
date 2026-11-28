@@ -21,7 +21,7 @@
 
     <PackageId>Blazing.Mediator.SourceGenerators</PackageId>
     <PackageProjectUrl>https://github.com/gragra33/blazing.mediator</PackageProjectUrl>
-    <PackageReleaseNotes>Version 3.1.0: Released alongside Blazing.Mediator 3.1.0 with .NET 11 support. The generator continues to compile against Roslyn 5.0.0 (.NET 10 SDK or later).</PackageReleaseNotes>
+    <PackageReleaseNotes>Version 3.2.0: Released alongside Blazing.Mediator 3.2.0. No generator changes. Version 3.1.0: Released alongside Blazing.Mediator 3.1.0 with .NET 11 support. The generator continues to compile against Roslyn 5.0.0 (.NET 10 SDK or later).</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageTags>mediator;source-generator;roslyn;code-generation;aot;performance;cqrs;zero-reflection</PackageTags>
 

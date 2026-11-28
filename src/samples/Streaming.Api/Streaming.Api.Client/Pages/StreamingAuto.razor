@@ -277,7 +277,6 @@
         contacts.Clear();
         streamStartTime = DateTime.Now;
         connectionStatus = "connecting";
-        StateHasChanged();
 
         try
         {
@@ -312,7 +311,6 @@
             isStreaming = false;
             if (connectionStatus != "error" && connectionStatus != "disconnected")
                 connectionStatus = "disconnected";
-            StateHasChanged();
         }
     }
 
@@ -527,7 +525,6 @@
     private void IncreaseDisplayLimit()
     {
         displayLimit += 50;
-        StateHasChanged();
     }
 
     // IDisposable implementation

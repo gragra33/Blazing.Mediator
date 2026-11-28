@@ -145,7 +145,7 @@ public partial class SignalRStreamingDemo : ComponentBase
 
         hubConnection.On<string>("StreamError", async (error) =>
         {
-            await JSRuntimeService.InvokeVoidAsync("console.error", "SignalR Streaming Error", error);
+            await JSRuntimeService.TryInvokeVoidAsync("console.error", "SignalR Streaming Error", error);
             isStreaming = false;
             await InvokeAsync(StateHasChanged);
         });
@@ -157,7 +157,7 @@ public partial class SignalRStreamingDemo : ComponentBase
         }
         catch (Exception ex)
         {
-            await JSRuntimeService.InvokeVoidAsync("console.error", "SignalR Connection Error", ex.Message);
+            await JSRuntimeService.TryInvokeVoidAsync("console.error", "SignalR Connection Error", ex.Message);
         }
     }
 
@@ -193,8 +193,6 @@ public partial class SignalRStreamingDemo : ComponentBase
         results.Clear();
         startTime = DateTime.Now;
 
-        StateHasChanged();
-
         try
         {
             var request = new
@@ -208,10 +206,9 @@ public partial class SignalRStreamingDemo : ComponentBase
         }
         catch (Exception ex)
         {
-            await JSRuntimeService.InvokeVoidAsync("console.error", "SignalR Streaming Error", ex.Message);
+            await JSRuntimeService.TryInvokeVoidAsync("console.error", "SignalR Streaming Error", ex.Message);
 
             isStreaming = false;
-            StateHasChanged();
         }
     }
 
@@ -233,7 +230,6 @@ public partial class SignalRStreamingDemo : ComponentBase
         }
 
         isStreaming = false;
-        StateHasChanged();
     }
 
     /// <summary>

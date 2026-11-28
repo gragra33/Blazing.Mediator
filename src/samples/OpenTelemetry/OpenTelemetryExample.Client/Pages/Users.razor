@@ -137,7 +137,7 @@
         catch (Exception ex)
         {
             Console.WriteLine($"[ERROR] Error loading users: {ex.Message}");
-            await JSRuntime.InvokeVoidAsync("alert", $"Error loading users: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error loading users: {ex.Message}");
         }
         finally
         {
@@ -151,7 +151,6 @@
         _editingUser = null;
         _userForm = new CreateUserRequest();
         _showModal = true;
-        StateHasChanged();
     }
 
     private void EditUser(UserDto user)
@@ -171,7 +170,6 @@
         _showModal = false;
         _editingUser = null;
         _userForm = new CreateUserRequest();
-        StateHasChanged();
     }
 
     private async Task SaveUser()
@@ -180,7 +178,6 @@
             return;
 
         _saving = true;
-        StateHasChanged();
         
         try
         {
@@ -208,20 +205,29 @@
         catch (Exception ex)
         {
             Console.WriteLine($"[ERROR] Error saving user: {ex.Message}");
-            await JSRuntime.InvokeVoidAsync("alert", $"Error saving user: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error saving user: {ex.Message}");
         }
         finally
         {
             _saving = false;
-            StateHasChanged();
         }
     }
 
     private async Task DeleteUser(UserDto user)
     {
-        var confirmed = await JSRuntime.InvokeAsync<bool>("confirm", 
-            $"Are you sure you want to delete {user.Name}?");
-        
+        bool confirmed;
+        try
+        {
+            confirmed = await JSRuntime.InvokeAsync<bool>("confirm",
+                $"Are you sure you want to delete {user.Name}?");
+        }
+        catch (JSException ex)
+        {
+            // Without a confirmation the user is not deleted.
+            Console.WriteLine($"[ERROR] Delete confirmation failed: {ex.Message}");
+            confirmed = false;
+        }
+
         if (confirmed)
         {
             try
@@ -234,7 +240,7 @@
             catch (Exception ex)
             {
                 Console.WriteLine($"[ERROR] Error deleting user: {ex.Message}");
-                await JSRuntime.InvokeVoidAsync("alert", $"Error deleting user: {ex.Message}");
+                await JSRuntime.TryInvokeVoidAsync("alert", $"Error deleting user: {ex.Message}");
             }
         }
     }

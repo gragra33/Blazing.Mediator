@@ -282,7 +282,6 @@
         loadStartTime = DateTime.Now;
         loadStatus = "loading";
         jsonSizeKb = 0;
-        StateHasChanged();
 
         try
         {
@@ -314,13 +313,12 @@
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("console.error", $"Loading error: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("console.error", $"Loading error: {ex.Message}");
             loadStatus = "error";
         }
         finally
         {
             isLoading = false;
-            StateHasChanged();
         }
     }
 
@@ -394,7 +392,6 @@
         cancellationTokenSource = null;
         isLoading = false;
         loadStatus = "cancelled";
-        StateHasChanged();
     }
 
     private void ClearResults()
@@ -408,7 +405,6 @@
         lastLoadTime = null;
         displayLimit = 12;
         loadStatus = "idle";
-        StateHasChanged();
     }
 
     private async Task HandleKeyPress(KeyboardEventArgs e)
@@ -427,7 +423,6 @@
     private void IncreaseDisplayLimit()
     {
         displayLimit += 12;
-        StateHasChanged();
     }
 
     private async Task ScrollToBottom()
@@ -450,7 +445,6 @@
         if (contactCount > 0)
         {
             ApplySearchFilter();
-            StateHasChanged();
         }
     }
 

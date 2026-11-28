@@ -213,7 +213,6 @@ public partial class RecentTracesCard : ComponentBase
             {
                 group.IsExpanded = true;
             }
-            StateHasChanged();
         }
     }
 
@@ -228,7 +227,6 @@ public partial class RecentTracesCard : ComponentBase
             {
                 group.IsExpanded = false;
             }
-            StateHasChanged();
         }
     }
 

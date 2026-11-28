@@ -77,6 +77,11 @@ jobs:
                   dotnet test tests/OpenTelemetryExample.Tests/OpenTelemetryExample.Tests.csproj \
                     --configuration Release --framework ${{ matrix.framework }} \
                     --logger "trx;LogFileName=test-results-otel-${{ matrix.framework }}.trx"
+            - name: Test - MediatorStatisticExample.Tests (${{ matrix.framework }})
+              run: |
+                  dotnet test tests/MediatorStatisticExample.Tests/MediatorStatisticExample.Tests.csproj \
+                    --configuration Release --framework ${{ matrix.framework }} \
+                    --logger "trx;LogFileName=test-results-statistic-${{ matrix.framework }}.trx"
             - name: Upload test results
               uses: actions/upload-artifact@v7
               if: always()

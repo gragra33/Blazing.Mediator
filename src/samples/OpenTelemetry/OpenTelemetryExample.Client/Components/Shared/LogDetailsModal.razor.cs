@@ -25,7 +25,7 @@ public partial class LogDetailsModal : ComponentBase
         StateHasChanged();
 
         // Show the Bootstrap modal
-        await JSRuntime.InvokeVoidAsync("eval", $"new bootstrap.Modal(document.getElementById('{_modalId}')).show()");
+        await JSRuntime.TryInvokeVoidAsync("eval", $"new bootstrap.Modal(document.getElementById('{_modalId}')).show()");
     }
 
     /// <summary>
@@ -37,7 +37,7 @@ public partial class LogDetailsModal : ComponentBase
         StateHasChanged();
 
         // Hide the Bootstrap modal
-        await JSRuntime.InvokeVoidAsync("eval", $"bootstrap.Modal.getInstance(document.getElementById('{_modalId}'))?.hide()");
+        await JSRuntime.TryInvokeVoidAsync("eval", $"bootstrap.Modal.getInstance(document.getElementById('{_modalId}'))?.hide()");
     }
 
     /// <summary>
@@ -127,6 +127,6 @@ public partial class LogDetailsModal : ComponentBase
     /// <param name="text">The text to copy.</param>
     private async Task CopyToClipboard(string text)
     {
-        await JSRuntime.InvokeVoidAsync("navigator.clipboard.writeText", text);
+        await JSRuntime.TryInvokeVoidAsync("navigator.clipboard.writeText", text);
     }
 }

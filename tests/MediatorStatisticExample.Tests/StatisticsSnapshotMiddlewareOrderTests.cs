@@ -1,5 +1,4 @@
 using Blazing.Mediator;
-using Blazing.Mediator.Abstractions;
 using Blazing.Mediator.Pipeline;
 using Microsoft.Extensions.DependencyInjection;
 using Shouldly;

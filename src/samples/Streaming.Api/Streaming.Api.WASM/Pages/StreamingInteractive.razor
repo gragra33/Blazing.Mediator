@@ -265,7 +265,6 @@
         contacts.Clear();
         streamStartTime = DateTime.Now;
         connectionStatus = "connecting";
-        StateHasChanged();
 
         try
         {
@@ -293,7 +292,7 @@
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("console.error", $"Streaming error: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("console.error", $"Streaming error: {ex.Message}");
             connectionStatus = "error";
         }
         finally
@@ -301,7 +300,6 @@
             isStreaming = false;
             if (connectionStatus != "error" && connectionStatus != "disconnected")
                 connectionStatus = "disconnected";
-            StateHasChanged();
         }
     }
 
@@ -403,7 +401,7 @@
         catch (Exception ex)
         {
             connectionStatus = "error";
-            await JSRuntime.InvokeVoidAsync("console.error", $"SSE streaming error: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("console.error", $"SSE streaming error: {ex.Message}");
             throw;
         }
     }
@@ -468,7 +466,7 @@
         catch (Exception ex)
         {
             connectionStatus = "error";
-            await JSRuntime.InvokeVoidAsync("console.error", $"JSON stream error: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("console.error", $"JSON stream error: {ex.Message}");
             throw;
         }
     }
@@ -510,7 +508,6 @@
         cancellationTokenSource = null;
         isStreaming = false;
         connectionStatus = "disconnected";
-        StateHasChanged();
     }
 
     private void ClearResults()
@@ -522,7 +519,6 @@
         streamDurationMs = 0;
         lastEventTime = null;
         displayLimit = 12;
-        StateHasChanged();
     }
 
     private async Task HandleKeyPress(KeyboardEventArgs e)
@@ -541,7 +537,6 @@
     private void IncreaseDisplayLimit()
     {
         displayLimit += 12;
-        StateHasChanged();
     }
 
     private async Task ScrollToBottom()

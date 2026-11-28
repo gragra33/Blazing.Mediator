@@ -101,7 +101,7 @@ public partial class DebugInformationCard : ComponentBase
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Error showing raw data: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error showing raw data: {ex.Message}");
         }
     }
 
@@ -139,7 +139,7 @@ public partial class DebugInformationCard : ComponentBase
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Error testing endpoints: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error testing endpoints: {ex.Message}");
         }
         finally
         {
@@ -161,7 +161,7 @@ public partial class DebugInformationCard : ComponentBase
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Error making direct API call: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error making direct API call: {ex.Message}");
         }
         finally
         {
@@ -183,7 +183,7 @@ public partial class DebugInformationCard : ComponentBase
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Error testing basic connectivity: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error testing basic connectivity: {ex.Message}");
         }
         finally
         {

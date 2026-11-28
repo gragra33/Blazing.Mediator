@@ -8,8 +8,7 @@ namespace MediatorStatisticExample.Middleware;
 /// <typeparam name="TRequest">The request type, constrained to tracked requests.</typeparam>
 /// <typeparam name="TResponse">The response type.</typeparam>
 public class StatisticsSnapshotMiddleware<TRequest, TResponse>(
-    ILogger<StatisticsSnapshotMiddleware<TRequest, TResponse>> logger,
-    IMediator mediator)
+    ILogger<StatisticsSnapshotMiddleware<TRequest, TResponse>> logger)
     : IRequestMiddleware<TRequest, TResponse>
     where TRequest : IRequest<TResponse>, IStatisticsTrackedRequest
 {
@@ -40,8 +39,7 @@ public class StatisticsSnapshotMiddleware<TRequest, TResponse>(
 /// </summary>
 /// <typeparam name="TRequest">The request type, constrained to tracked void requests.</typeparam>
 public class StatisticsSnapshotMiddleware<TRequest>(
-    ILogger<StatisticsSnapshotMiddleware<TRequest>> logger,
-    IMediator mediator)
+    ILogger<StatisticsSnapshotMiddleware<TRequest>> logger)
     : IRequestMiddleware<TRequest>
     where TRequest : IRequest, IStatisticsTrackedRequest
 {

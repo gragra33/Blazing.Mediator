@@ -608,6 +608,13 @@ All of the Example Console applications demonstrate comprehensive **MediatorStat
 
 ## History
 
+### V3.2.0 - 29 November 2026
+
+- **.NET 11 Analyzer Warnings**: The Blazor samples now build on net11.0 without the BL0012 and BL0016 suppressions: JavaScript interop calls are guarded against `JSException`, and redundant `StateHasChanged` calls are removed.
+- **MediatorStatisticExample**: The sample compiles again, is part of the solution, and its tests now run in CI and in the release workflow.
+- **Release Workflow**: Packages are now published to NuGet.org with Trusted Publishing (OIDC) instead of a long-lived API key, and a re-run skips versions that are already published.
+- No library API changes.
+
 ### V3.1.0 - 28 November 2026
 
 - **.NET 11 Support**: The library now multi-targets .NET 9, .NET 10 and .NET 11. Samples, tests and benchmarks also target `net11.0`.

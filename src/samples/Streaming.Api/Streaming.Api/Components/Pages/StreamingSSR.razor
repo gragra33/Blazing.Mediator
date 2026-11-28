@@ -264,12 +264,10 @@
         contacts.Clear();
         streamStartTime = DateTime.Now;
         connectionStatus = "connecting";
-        StateHasChanged();
 
         try
         {
             connectionStatus = "connected";
-            StateHasChanged();
 
             var request = new StreamContactsRequest { SearchTerm = string.IsNullOrWhiteSpace(searchTerm) ? null : searchTerm };
             
@@ -303,7 +301,14 @@
         catch (Exception ex)
         {
             streamEndTime = DateTime.Now;
-            await JSRuntime.InvokeVoidAsync("console.error", $"Streaming error: {ex.Message}");
+            try
+            {
+                await JSRuntime.InvokeVoidAsync("console.error", $"Streaming error: {ex.Message}");
+            }
+            catch (Exception jsException) when (jsException is JSException or JSDisconnectedException or OperationCanceledException)
+            {
+                // Logging to the browser console is best effort; the circuit may already be gone.
+            }
             connectionStatus = "error";
         }
         finally
@@ -311,7 +316,6 @@
             isStreaming = false;
             if (connectionStatus != "error" && connectionStatus != "disconnected")
                 connectionStatus = "disconnected";
-            StateHasChanged();
         }
     }
 
@@ -357,7 +361,6 @@
         cancellationTokenSource = null;
         isStreaming = false;
         connectionStatus = "disconnected";
-        StateHasChanged();
     }
 
     private void ClearResults()
@@ -368,7 +371,6 @@
         itemsPerSecond = 0;
         lastEventTime = null;
         displayLimit = 12;
-        StateHasChanged();
     }
 
     private async Task HandleKeyPress(KeyboardEventArgs e)
@@ -387,7 +389,6 @@
     private void IncreaseDisplayLimit()
     {
         displayLimit += 12;
-        StateHasChanged();
     }
 
     private async Task ScrollToBottom()

@@ -103,7 +103,6 @@ public partial class Telemetry : ComponentBase
             StopAutoRefresh();
         }
 
-        StateHasChanged();
         await Task.CompletedTask;
     }
 

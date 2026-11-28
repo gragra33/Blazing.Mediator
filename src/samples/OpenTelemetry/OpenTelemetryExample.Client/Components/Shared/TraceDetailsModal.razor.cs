@@ -30,7 +30,7 @@ public partial class TraceDetailsModal : ComponentBase
     {
         SelectedTrace = trace;
         StateHasChanged();
-        await JSRuntime.InvokeVoidAsync("eval", $"new bootstrap.Modal(document.getElementById('{ModalId}')).show()");
+        await JSRuntime.TryInvokeVoidAsync("eval", $"new bootstrap.Modal(document.getElementById('{ModalId}')).show()");
     }
 
     /// <summary>
@@ -38,7 +38,7 @@ public partial class TraceDetailsModal : ComponentBase
     /// </summary>
     public async Task HideModalAsync()
     {
-        await JSRuntime.InvokeVoidAsync("eval", $"bootstrap.Modal.getInstance(document.getElementById('{ModalId}'))?.hide()");
+        await JSRuntime.TryInvokeVoidAsync("eval", $"bootstrap.Modal.getInstance(document.getElementById('{ModalId}'))?.hide()");
     }
 
     /// <summary>

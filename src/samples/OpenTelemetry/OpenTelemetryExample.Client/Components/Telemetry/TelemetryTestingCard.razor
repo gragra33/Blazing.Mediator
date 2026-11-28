@@ -73,7 +73,7 @@
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Error testing notification: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error testing notification: {ex.Message}");
         }
         finally
         {
@@ -95,7 +95,7 @@
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Error test completed: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error test completed: {ex.Message}");
         }
         finally
         {
@@ -117,7 +117,7 @@
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Validation test completed: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Validation test completed: {ex.Message}");
         }
         finally
         {
@@ -161,7 +161,7 @@
         }
         catch (Exception ex)
         {
-            await JSRuntime.InvokeVoidAsync("alert", $"Error testing endpoints: {ex.Message}");
+            await JSRuntime.TryInvokeVoidAsync("alert", $"Error testing endpoints: {ex.Message}");
         }
         finally
         {

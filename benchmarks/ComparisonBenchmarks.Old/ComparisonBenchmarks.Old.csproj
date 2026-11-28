@@ -17,15 +17,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.15.6" />
-    <PackageReference Include="BenchmarkDotNet.Diagnostics.Windows" Version="0.15.6" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageReference Include="BenchmarkDotNet.Diagnostics.Windows" Version="0.15.8" />
     <PackageReference Include="MediatR" Version="12.5.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.7" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.23" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- Old Blazing.Mediator v2.0.1 — reflection-based dispatch, no source generator -->
     <PackageReference Include="Blazing.Mediator" Version="2.0.1" />
+    <!-- Lifts the OpenTelemetry.Api 1.12.0 that Blazing.Mediator 2.0.1 pulls in past GHSA-g94r-2vxg-569j -->
+    <PackageReference Include="OpenTelemetry.Api" Version="1.21.0" />
 
     <!-- martinothamar/Mediator runtime library -->
     <PackageReference Include="Mediator.Abstractions" Version="2.1.7" />

@@ -29,6 +29,7 @@
     - [CQRS Implementation](#cqrs-implementation)
 - [Sample Projects](#sample-projects)
 - [History](#history)
+    - [V3.0.1](#v3.0.1)
     - [V3.0.0](#v3.0.0)
     - [V2.0.1](#v2.0.1)
     - [V2.0.0](#v2.0.0)
@@ -92,11 +93,11 @@ v3.0.0 replaces all runtime reflection with compile-time source generation, deli
 
 ### Streaming / SendStream
 
-| Library                                        |          Mean | Ratio to MediatR |       vs MediatR | Allocated |
-| ---------------------------------------------- | ------------: | ---------------: | ---------------: | --------: |
-| MediatR 12.5 _(baseline)_                      |     304.92 ns |            1.00× |                — |     488 B |
-| **Blazing.Mediator v3.0.0** (source-generated) |  **90.29 ns** |        **0.29×** | **70.9% faster** |  **96 B** |
-| Blazing.Mediator v2.0.1 (reflection)           |   3,025.45 ns |            9.74× |      872% slower |   2,768 B |
+| Library                                        |         Mean | Ratio to MediatR |       vs MediatR | Allocated |
+| ---------------------------------------------- | -----------: | ---------------: | ---------------: | --------: |
+| MediatR 12.5 _(baseline)_                      |    304.92 ns |            1.00× |                — |     488 B |
+| **Blazing.Mediator v3.0.0** (source-generated) | **90.29 ns** |        **0.29×** | **70.9% faster** |  **96 B** |
+| Blazing.Mediator v2.0.1 (reflection)           |  3,025.45 ns |            9.74× |      872% slower |   2,768 B |
 
 **v3.0.0 vs v2.0.1:** **34× faster** · **97.0% reduction** · **−2,672 B per call**
 
@@ -114,7 +115,7 @@ For full benchmark results including streaming and comparison against martinotha
 
 ## Quick Start
 
-**Blazing.Mediator** supports both .NET 9 and .NET 10, providing a modern, high-performance mediator implementation for current and next-generation .NET applications. The library leverages the latest language features and runtime optimisations to deliver exceptional performance and developer experience across both target frameworks.
+**Blazing.Mediator** supports .NET 9, .NET 10 and .NET 11, providing a modern, high-performance mediator implementation for current and next-generation .NET applications. The library leverages the latest language features and runtime optimisations to deliver exceptional performance and developer experience across all target frameworks.
 
 ### Installation
 
@@ -135,8 +136,8 @@ Install-Package Blazing.Mediator.SourceGenerators
 3. In the `.csproj` file
 
 ```bash
-<PackageReference Include="Blazing.Mediator" Version="3.0.*" />
-<PackageReference Include="Blazing.Mediator.SourceGenerators" Version="3.0.*"
+<PackageReference Include="Blazing.Mediator" Version="3.1.*" />
+<PackageReference Include="Blazing.Mediator.SourceGenerators" Version="3.1.*"
                       OutputItemType="Analyzer"
                       ReferenceOutputAssembly="false" />
 </PackageReference>
@@ -384,7 +385,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 ### Development Setup
 
 1. Clone the repository
-2. Install .NET 9.0 or .NET 10.0 SDK
+2. Install .NET 9.0, .NET 10.0 or .NET 11.0 SDK
 3. Run `dotnet restore`
 4. Run `dotnet test`
 
@@ -606,6 +607,24 @@ The library includes comprehensive sample projects demonstrating different appro
 All of the Example Console applications demonstrate comprehensive **MediatorStatistics** analysis and middleware analysers, with detailed performance statistics, execution tracking, and pipeline inspection capabilities. These examples showcase real-time monitoring of queries, commands, and notifications with success rates, timing metrics, and handler discovery analysis. For complete details on implementing statistics tracking and performance monitoring in your applications, see the **[Statistics Guide](https://github.com/gragra33/Blazing.Mediator/blob/master/docs/MEDIATOR_STATISTICS_GUIDE.md)**.
 
 ## History
+
+### V3.1.0 - 28 November 2026
+
+- **.NET 11 Support**: The library now multi-targets .NET 9, .NET 10 and .NET 11. Samples, tests and benchmarks also target `net11.0`.
+- **Per-Framework Dependencies**: ASP.NET Core, Entity Framework Core, `Microsoft.Extensions.*` and `System.*` packages are versioned per target framework (9.0.23, 10.0.15, 11.0.0). Swashbuckle.AspNetCore and Serilog hosting packages are also split per framework where newer majors dropped net9.0.
+- **Security Updates**: OpenTelemetry updated to 1.21.0 (resolves GHSA-g94r-2vxg-569j in `OpenTelemetry.Api` 1.15.0, a library dependency) and Microsoft.SourceLink.GitHub to 10.0.404 (resolves GHSA-23fw-v26w-5fgq).
+- **Dependency Updates**: FluentValidation, Serilog, Moq, BenchmarkDotNet, System.Linq.Async, Microsoft.CodeAnalysis.Analyzers and the test tooling (xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, coverlet). The source generator still compiles against Roslyn 5.0.0, so it keeps loading on the .NET 10 SDK.
+- **CI**: The build matrix and release workflow now test net11.0.
+
+### V3.0.1 - 31 March 2026
+
+- **Fix** Generated handler wrappers now support optional TelemetryMiddleware alongside StatisticsMiddleware. Middleware fields are soft-resolved and applied in the correct order if present, with fast-path execution preserved when neither middleware is registered. This applies to both response and void request handlers.
+- **`MiddlewareCaptureMode` Enum**: Replaced the `CaptureMiddlewareDetails` boolean in `TelemetryOptions` with a three-value enum — `None` (zero overhead), `Applicable` (static pipeline shape), and `Executed` (full runtime tracking of executed vs conditionally-skipped middleware). `CaptureMiddlewareDetails` is retained as an `[Obsolete]` bridge mapping `true → Applicable` and `false → None`
+- **Request-Span Middleware Telemetry**: `TelemetryMiddleware` now emits `request_middleware.*` tags on the main request activity span — four tags in `Applicable` mode (`pipeline`, `count`, `orders`, `capture_mode`) and five in `Executed` mode (`executed_pipeline`, `executed_count`, `skipped_pipeline`, `skipped_count`, `capture_mode`). Mirrors the existing `notification_middleware.*` convention
+- **Preset Updates**: All six `TelemetryOptions` static presets (`Development`, `Production`, `Minimal`, `NotificationOnly`, `StreamingOnly`, `Disabled`) updated to use `MiddlewareCaptureMode`; `Development` defaults to `Applicable`, all others to `None`
+- **`[Order(n)]` Attribute is the Only Supported Ordering Mechanism**: The `int Order { get; }` default interface property on middleware interfaces now functions only for same-assembly middleware. The source generator reads the `[Order(n)]` class attribute from compiled metadata, so `[Order(n)]` is required for correct ordering of middleware defined in external assemblies or NuGet packages. Always decorate middleware classes with `[Order(n)]` instead of overriding the interface property.
+- **Reserved Internal Middleware Order Values**: `int.MinValue` is reserved for `TelemetryMiddleware`/`TelemetryNotificationMiddleware`; `int.MinValue + 1` for `LoggingMiddleware`; `int.MinValue + 2` for `StatisticsMiddleware`. User-defined middleware must not use these values.
+- **Updated Documentation**: All documentation updated to reflect the new telemetry configuration options, middleware ordering requirements, and generated handler capabilities. The **[Telemetry Guide](https://github.com/gragra33/Blazing.Mediator/blob/master/docs/MEDIATOR_TELEMETRY_GUIDE.md)** provides detailed instructions.
 
 ### V3.0.0 - 4 March 2026
 

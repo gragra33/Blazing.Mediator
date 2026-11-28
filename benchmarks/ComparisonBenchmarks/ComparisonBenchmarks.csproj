@@ -22,10 +22,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.15.6" />
-    <PackageReference Include="BenchmarkDotNet.Diagnostics.Windows" Version="0.15.6" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageReference Include="BenchmarkDotNet.Diagnostics.Windows" Version="0.15.8" />
     <PackageReference Include="MediatR" Version="12.5.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,10 +38,10 @@
                       ReferenceOutputAssembly="false" />
 
     <!-- martinothamar/Mediator runtime library -->
-    <PackageReference Include="Mediator.Abstractions" Version="2.1.7" />
+    <PackageReference Include="Mediator.Abstractions" Version="3.0.2" />
 
     <!-- martinothamar/Mediator source generator as an Analyzer -->
-    <PackageReference Include="Mediator.SourceGenerator" Version="2.1.7"
+    <PackageReference Include="Mediator.SourceGenerator" Version="3.0.2"
                       OutputItemType="Analyzer"
                       ReferenceOutputAssembly="false" />
   </ItemGroup>

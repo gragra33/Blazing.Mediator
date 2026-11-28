@@ -50,7 +50,10 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+#if !NET11_0_OR_GREATER
+    // .NET 11 debugs WebAssembly without the debug proxy middleware, so it is only registered on earlier runtimes.
     app.UseWebAssemblyDebugging();
+#endif
     app.UseSwagger();
     app.UseSwaggerUI();
 }

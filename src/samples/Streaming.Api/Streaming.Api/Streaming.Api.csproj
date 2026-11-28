@@ -1,6 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
+    <!-- The .NET 11 SDK adds Blazor analyzers (BL0012 redundant StateHasChanged, BL0016 unguarded JS interop)
+         that flag existing sample UI code on net11.0. Keep them visible as warnings rather than build errors. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);BL0012;BL0016</WarningsNotAsErrors>
   </PropertyGroup>
 
   <ItemGroup>

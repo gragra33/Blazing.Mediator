@@ -57,7 +57,7 @@ public class MiddlewareTests
             x => x.Log(
                 LogLevel.Information,
                 It.IsAny<EventId>(),
-                It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("completed in")),
+                It.Is<It.IsAnyType>((v, t) => v != null && v.ToString()!.Contains("completed in")),
                 It.IsAny<Exception>(),
                 It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.AtLeastOnce);
@@ -251,7 +251,7 @@ public class MiddlewareTests
         performanceLogger.Verify(x => x.Log(
             LogLevel.Information,
             It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains("completed in")),
+            It.Is<It.IsAnyType>((v, t) => v != null && v.ToString()!.Contains("completed in")),
             It.IsAny<Exception>(),
             It.IsAny<Func<It.IsAnyType, Exception?, string>>()),
             Times.AtLeastOnce);

@@ -38,7 +38,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                framework: ["net9.0", "net10.0"]
+                framework: ["net9.0", "net10.0", "net11.0"]
         steps:
             - uses: actions/checkout@v5
             - name: Setup .NET
@@ -47,6 +47,7 @@ jobs:
                   dotnet-version: |
                       9.0.x
                       10.0.x
+                      11.0.x
             - name: Restore
               run: dotnet restore Blazing.Mediator.CI.slnf
             - name: Build

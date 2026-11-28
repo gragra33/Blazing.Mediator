@@ -11,6 +11,7 @@ jobs:
         runs-on: ubuntu-latest
         permissions:
             contents: write
+            id-token: write # OIDC token for NuGet trusted publishing
         steps:
             - uses: actions/checkout@v5
               with:
@@ -64,15 +65,60 @@ jobs:
                   else
                     echo "exists=false" >> $GITHUB_OUTPUT
                   fi
+            # Publishing is decided by what is on NuGet, not by the tag, so a run whose push
+            # failed after the tag was created can be re-run and still publish. Both packages
+            # share one version; the pushes use --skip-duplicate, so a partial publish completes.
+            - name: Check if this version is already on NuGet
+              id: nuget_check
+              run: |
+                  VERSION="${{ steps.version.outputs.version }}"
+                  PUBLISHED=true
+                  for PACKAGE in blazing.mediator blazing.mediator.sourcegenerators; do
+                    if ! curl -sf "https://api.nuget.org/v3-flatcontainer/$PACKAGE/index.json" | grep -q "\"${VERSION,,}\""; then
+                      PUBLISHED=false
+                    fi
+                  done
+                  echo "published=$PUBLISHED" >> $GITHUB_OUTPUT
+                  if [ "$PUBLISHED" = "true" ]; then echo "Version $VERSION is already on NuGet; nothing to publish."; fi
             - name: Pack NuGet packages
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: |
                   dotnet pack src/Blazing.Mediator/Blazing.Mediator.csproj \
                     --no-build --configuration Release --output ./artifacts
                   dotnet pack src/Blazing.Mediator.SourceGenerators/Blazing.Mediator.SourceGenerators.csproj \
                     --no-build --configuration Release --output ./artifacts
+            - name: NuGet login (OIDC trusted publishing)
+              if: steps.nuget_check.outputs.published == 'false'
+              uses: NuGet/login@v1
+              id: login
+              with:
+                  user: ${{ secrets.NUGET_USER }}
+            # Push to NuGet.org before creating the GitHub Release, so a failed push leaves no tag behind.
+            - name: Push Blazing.Mediator to NuGet.org
+              if: steps.nuget_check.outputs.published == 'false'
+              run: |
+                  dotnet nuget push \
+                    "./artifacts/Blazing.Mediator.${{ steps.version.outputs.version }}.nupkg" \
+                    --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+                    --source https://api.nuget.org/v3/index.json --skip-duplicate
+            - name: Push Blazing.Mediator symbols to NuGet.org
+              if: steps.nuget_check.outputs.published == 'false'
+              run: |
+                  dotnet nuget push \
+                    "./artifacts/Blazing.Mediator.${{ steps.version.outputs.version }}.snupkg" \
+                    --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+                    --source https://api.nuget.org/v3/index.json --skip-duplicate
+            - name: Push Blazing.Mediator.SourceGenerators to NuGet.org
+              if: steps.nuget_check.outputs.published == 'false'
+              run: |
+                  dotnet nuget push \
+                    "./artifacts/Blazing.Mediator.SourceGenerators.${{ steps.version.outputs.version }}.nupkg" \
+                    --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+                    --source https://api.nuget.org/v3/index.json --skip-duplicate
+            # Note: Blazing.Mediator.SourceGenerators sets <IncludeSymbols>false</IncludeSymbols>
+            # so no .snupkg is produced and there is no symbols-push step for it.
             - name: Create GitHub Release
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false' && steps.tag_check.outputs.exists == 'false'
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
@@ -82,26 +128,3 @@ jobs:
                     ./artifacts/Blazing.Mediator.${{ steps.version.outputs.version }}.nupkg \
                     ./artifacts/Blazing.Mediator.${{ steps.version.outputs.version }}.snupkg \
                     ./artifacts/Blazing.Mediator.SourceGenerators.${{ steps.version.outputs.version }}.nupkg
-            - name: Push Blazing.Mediator to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Blazing.Mediator.${{ steps.version.outputs.version }}.nupkg" \
-                    --api-key ${{ secrets.NUGET_API_KEY }} \
-                    --source https://api.nuget.org/v3/index.json --skip-duplicate
-            - name: Push Blazing.Mediator symbols to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Blazing.Mediator.${{ steps.version.outputs.version }}.snupkg" \
-                    --api-key ${{ secrets.NUGET_API_KEY }} \
-                    --source https://api.nuget.org/v3/index.json --skip-duplicate
-            - name: Push Blazing.Mediator.SourceGenerators to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Blazing.Mediator.SourceGenerators.${{ steps.version.outputs.version }}.nupkg" \
-                    --api-key ${{ secrets.NUGET_API_KEY }} \
-                    --source https://api.nuget.org/v3/index.json --skip-duplicate
-            # Note: Blazing.Mediator.SourceGenerators sets <IncludeSymbols>false</IncludeSymbols>
-            # so no .snupkg is produced and there is no symbols-push step for it.

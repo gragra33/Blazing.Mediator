@@ -608,6 +608,11 @@ All of the Example Console applications demonstrate comprehensive **MediatorStat
 
 ## History
 
+### V3.2.1 - 29 November 2026
+
+- **Source Generator**: The generated parameterless `AddMediator(IServiceCollection)` now has an XML doc comment, so a consumer that generates documentation with warnings as errors no longer fails on CS1591 from `Mediator.g.cs`. A generator test now fails on any undocumented public member in the generated code.
+- No library API changes.
+
 ### V3.2.0 - 29 November 2026
 
 - **.NET 11 Analyzer Warnings**: The Blazor samples now build on net11.0 without the BL0012 and BL0016 suppressions: JavaScript interop calls are guarded against `JSException`, and redundant `StateHasChanged` calls are removed.

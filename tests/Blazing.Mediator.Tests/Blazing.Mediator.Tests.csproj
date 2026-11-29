@@ -31,6 +31,8 @@
     <PackageReference Include="Moq" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+    <!-- Lets GeneratedDocumentationTests run the generator over a consumer compilation. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
   </ItemGroup>
 
   <ItemGroup>
@@ -38,7 +40,7 @@
     <ProjectReference
         Include="..\..\src\Blazing.Mediator.SourceGenerators\Blazing.Mediator.SourceGenerators.csproj"
         OutputItemType="Analyzer"
-        ReferenceOutputAssembly="false" />
+        ReferenceOutputAssembly="true" />
   </ItemGroup>
 
   <ItemGroup>

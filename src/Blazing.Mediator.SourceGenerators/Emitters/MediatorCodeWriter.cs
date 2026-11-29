@@ -1492,6 +1492,11 @@ internal static class MediatorCodeWriter
                 [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
                 public static class MediatorServiceCollectionExtensions
                 {
+                    /// <summary>
+                    /// Registers the mediator, every compile-time-discovered handler and middleware, and the type catalog.
+                    /// </summary>
+                    /// <param name="services">The <see cref="global::Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to configure.</param>
+                    /// <returns>The same <paramref name="services"/> instance, for chaining.</returns>
                     public static global::Microsoft.Extensions.DependencyInjection.IServiceCollection AddMediator(
                         this global::Microsoft.Extensions.DependencyInjection.IServiceCollection services)
                     {
